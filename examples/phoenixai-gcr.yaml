@@ -1,5 +1,5 @@
 registryHost: us-west1-docker.pkg.dev
-marketplacePrefix: phoenix-ai-images/enterprise/awc
+marketplacePrefix: phoenix-ai-images/partner-cloudera
 
 auth:
   kind: gcr
