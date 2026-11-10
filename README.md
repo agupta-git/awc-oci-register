@@ -61,7 +61,7 @@ Example configs: [examples/](examples/) (PhoenixAI: [phoenixai-gcr.yaml](example
 Use one YAML file (see [examples/](examples/)). Required fields:
 
 - `registryHost` — OCI hostname only (no path)
-- `marketplacePrefix` — repository path under that host (no hostname)
+- `marketplacePrefix` — OCI namespace path under that host (no hostname). One segment is fine for Harbor projects (e.g. `awc-partners`); GCR-style paths use multiple segments (e.g. `my-project/enterprise/awc`). See [examples/docker-sandbox-awc-partners.yaml](examples/docker-sandbox-awc-partners.yaml).
 - `auth.kind` — `gcr`, `basic`, `ecr`, or `acr`
 
 

@@ -55,8 +55,15 @@ config_validate() {
 
   [[ -n "$mp" ]] || die "marketplacePrefix is required (repository path only, no host)"
   mp="${mp#/}"
-  [[ "$mp" == *"/"* ]] || die "marketplacePrefix must be a path under the registry (e.g. my-project/enterprise/awc)"
+  mp="${mp%/}"
+  [[ -n "$mp" ]] || die "marketplacePrefix must not be empty"
   [[ "$mp" != *"://"* ]] || die "marketplacePrefix must not be a URL; set registryHost separately"
+  [[ "$mp" != *"//"* ]] || die "marketplacePrefix must not contain empty path segments"
+  local segment
+  IFS='/' read -ra _mp_segments <<<"$mp"
+  for segment in "${_mp_segments[@]}"; do
+    [[ -n "$segment" ]] || die "marketplacePrefix must not contain empty path segments"
+  done
 
   if [[ "$mp" == "$host" || "$mp" == "$host/"* ]]; then
     die "marketplacePrefix must not include registryHost; use registryHost + path only"

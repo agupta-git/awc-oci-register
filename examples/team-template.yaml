@@ -1,7 +1,8 @@
 # Copy with: awc-oci-register init -o team.yaml
 #
 # registryHost: OCI hostname for dockerconfigjson auths (no path).
-# marketplacePrefix: repository path under that host (no hostname).
+# marketplacePrefix: OCI namespace under that host (no hostname). Harbor projects are often
+# one segment (awc-partners); Artifact Registry paths may use several (my-project/enterprise/awc).
 #
 # AWC secret names, namespaces, and behavior defaults live in config/defaults.yaml
 # (merged automatically). Override only what differs for your team, e.g.:
